@@ -10,7 +10,7 @@ import ru.yandex.practicum.filmorate.model.Film;
 import java.util.*;
 
 @RestController
-@RequestMapping("/api/films")
+@RequestMapping("/films")
 public class FilmController {
 
     private Integer lastId = 1;
@@ -32,10 +32,10 @@ public class FilmController {
         return film;
     }
 
-    @PutMapping("/{id}")
-    public Film updateFilm(@Valid @RequestBody Film film, @PathVariable int id) {
-        if (films.replace(id, film) == null) {
-            throw new EntityNotFoundException("Film not found, id = " + id);
+    @PutMapping
+    public Film updateFilm(@Valid @RequestBody Film film) {
+        if (films.replace(film.getId(), film) == null) {
+            throw new EntityNotFoundException("Film not found, id = " + film);
         }
         log.info("Film updated: {}", film);
 
