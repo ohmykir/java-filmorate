@@ -11,6 +11,6 @@ public class ReleaseDateValidator implements ConstraintValidator<ReleaseDate, Lo
 
     @Override
     public boolean isValid(LocalDate value, ConstraintValidatorContext context) {
-        return value == null || value.isAfter(FIRST_FILM_DATE);
+        return value == null || value.isAfter(FIRST_FILM_DATE.minusDays(1));
     }
 }
