@@ -1,14 +1,14 @@
 package ru.yandex.practicum.filmorate.controller;
 
 import jakarta.validation.Valid;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.filmorate.exception.EntityNotFoundException;
 import ru.yandex.practicum.filmorate.model.Film;
 
 import java.util.*;
 
+@Slf4j
 @RestController
 @RequestMapping("/films")
 public class FilmController {
@@ -16,10 +16,9 @@ public class FilmController {
     private Integer lastId = 1;
     private final Map<Integer, Film> films = new HashMap<>();
 
-    private static final Logger log = LoggerFactory.getLogger(FilmController.class);
-
     @GetMapping
     public Collection<Film> getFilms() {
+        log.info("Get list of all films, total: {}", films.size());
         return films.values();
     }
 
